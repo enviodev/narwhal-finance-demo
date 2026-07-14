@@ -1,8 +1,5 @@
 import assert from "assert";
-import { 
-  TestHelpers,
-  Trading_Callback
-} from "generated";
+import { TestHelpers, Trading_Callback } from "envio";
 const { MockDb, Trading } = TestHelpers;
 
 describe("Trading contract Callback event tests", () => {

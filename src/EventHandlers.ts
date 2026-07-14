@@ -1,33 +1,11 @@
 /*
  * Please refer to https://docs.envio.dev for a thorough guide on all Envio indexer features
  */
-import {
-  Trading,
-  Trading_Callback,
-  Trading_CancelOpen,
-  Trading_Close,
-  Trading_ExecRequestClose,
-  Trading_ExecRequestOpen,
-  Trading_Initialized,
-  Trading_Open,
-  Trading_OwnershipTransferStarted,
-  Trading_OwnershipTransferred,
-  Trading_RequestClose,
-  Trading_RequestOpen,
-  Trading_SetContract,
-  Trading_SetNativeFeeForKeeper,
-  Trading_SetParams,
-  Trading_SetReserve,
-  Trading_TradeClosed,
-  Trading_UpdateMargin,
-  Trading_UpdateOpenRequest,
-  Trading_UpdateTPAndSL,
-  OrderToTrader,
-  TraderStats,
-} from "generated";
+import { indexer, Trading_Callback, Trading_CancelOpen, Trading_Close, Trading_ExecRequestClose, Trading_ExecRequestOpen, Trading_Initialized, Trading_Open, Trading_OwnershipTransferStarted, Trading_OwnershipTransferred, Trading_RequestClose, Trading_RequestOpen, Trading_SetContract, Trading_SetNativeFeeForKeeper, Trading_SetParams, Trading_SetReserve, Trading_TradeClosed, Trading_UpdateMargin, Trading_UpdateOpenRequest, Trading_UpdateTPAndSL, OrderToTrader, TraderStats } from "envio";
 
-
-Trading.Callback.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "Callback" },
+  async ({ event, context }) => {
   const entity: Trading_Callback = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     target: event.params.target,
@@ -35,18 +13,24 @@ Trading.Callback.handler(async ({ event, context }) => {
   };
 
   context.Trading_Callback.set(entity);
-});
+}
+);
 
-Trading.CancelOpen.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "CancelOpen" },
+  async ({ event, context }) => {
   const entity: Trading_CancelOpen = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     orderId: event.params.orderId,
   };
 
   context.Trading_CancelOpen.set(entity);
-});
+}
+);
 
-Trading.Close.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "Close" },
+  async ({ event, context }) => {
   const entity: Trading_Close = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     orderId: event.params.orderId,
@@ -125,9 +109,12 @@ Trading.Close.handler(async ({ event, context }) => {
   };
 
   context.TraderStats.set(updatedStats);
-});
+}
+);
 
-Trading.ExecRequestClose.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "ExecRequestClose" },
+  async ({ event, context }) => {
   const entity: Trading_ExecRequestClose = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     orderId: event.params.orderId,
@@ -136,9 +123,12 @@ Trading.ExecRequestClose.handler(async ({ event, context }) => {
   };
 
   context.Trading_ExecRequestClose.set(entity);
-});
+}
+);
 
-Trading.ExecRequestOpen.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "ExecRequestOpen" },
+  async ({ event, context }) => {
   const entity: Trading_ExecRequestOpen = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     orderId: event.params.orderId,
@@ -146,18 +136,24 @@ Trading.ExecRequestOpen.handler(async ({ event, context }) => {
   };
 
   context.Trading_ExecRequestOpen.set(entity);
-});
+}
+);
 
-Trading.Initialized.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "Initialized" },
+  async ({ event, context }) => {
   const entity: Trading_Initialized = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     version: event.params.version,
   };
 
   context.Trading_Initialized.set(entity);
-});
+}
+);
 
-Trading.Open.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "Open" },
+  async ({ event, context }) => {
   const entity: Trading_Open = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     orderId: event.params.orderId,
@@ -209,9 +205,12 @@ Trading.Open.handler(async ({ event, context }) => {
 
   context.Trading_Open.set(entity);
   context.OrderToTrader.set(orderToTrader);
-});
+}
+);
 
-Trading.OwnershipTransferStarted.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "OwnershipTransferStarted" },
+  async ({ event, context }) => {
   const entity: Trading_OwnershipTransferStarted = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     previousOwner: event.params.previousOwner,
@@ -219,9 +218,12 @@ Trading.OwnershipTransferStarted.handler(async ({ event, context }) => {
   };
 
   context.Trading_OwnershipTransferStarted.set(entity);
-});
+}
+);
 
-Trading.OwnershipTransferred.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "OwnershipTransferred" },
+  async ({ event, context }) => {
   const entity: Trading_OwnershipTransferred = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     previousOwner: event.params.previousOwner,
@@ -229,9 +231,12 @@ Trading.OwnershipTransferred.handler(async ({ event, context }) => {
   };
 
   context.Trading_OwnershipTransferred.set(entity);
-});
+}
+);
 
-Trading.RequestClose.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "RequestClose" },
+  async ({ event, context }) => {
   const entity: Trading_RequestClose = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     orderId: event.params.orderId,
@@ -241,9 +246,12 @@ Trading.RequestClose.handler(async ({ event, context }) => {
   };
 
   context.Trading_RequestClose.set(entity);
-});
+}
+);
 
-Trading.RequestOpen.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "RequestOpen" },
+  async ({ event, context }) => {
   const entity: Trading_RequestOpen = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     orderId: event.params.orderId,
@@ -293,9 +301,12 @@ Trading.RequestOpen.handler(async ({ event, context }) => {
   };
 
   context.Trading_RequestOpen.set(entity);
-});
+}
+);
 
-Trading.SetContract.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "SetContract" },
+  async ({ event, context }) => {
   const entity: Trading_SetContract = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     _tradingStorage: event.params._tradingStorage,
@@ -303,9 +314,12 @@ Trading.SetContract.handler(async ({ event, context }) => {
   };
 
   context.Trading_SetContract.set(entity);
-});
+}
+);
 
-Trading.SetNativeFeeForKeeper.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "SetNativeFeeForKeeper" },
+  async ({ event, context }) => {
   const entity: Trading_SetNativeFeeForKeeper = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     _forOpen: event.params._forOpen,
@@ -315,9 +329,12 @@ Trading.SetNativeFeeForKeeper.handler(async ({ event, context }) => {
   };
 
   context.Trading_SetNativeFeeForKeeper.set(entity);
-});
+}
+);
 
-Trading.SetParams.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "SetParams" },
+  async ({ event, context }) => {
   const entity: Trading_SetParams = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     _liquidationP: event.params._liquidationP,
@@ -327,9 +344,12 @@ Trading.SetParams.handler(async ({ event, context }) => {
   };
 
   context.Trading_SetParams.set(entity);
-});
+}
+);
 
-Trading.SetReserve.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "SetReserve" },
+  async ({ event, context }) => {
   const entity: Trading_SetReserve = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     _receiver: event.params._receiver,
@@ -337,18 +357,24 @@ Trading.SetReserve.handler(async ({ event, context }) => {
   };
 
   context.Trading_SetReserve.set(entity);
-});
+}
+);
 
-Trading.TradeClosed.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "TradeClosed" },
+  async ({ event, context }) => {
   const entity: Trading_TradeClosed = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     orderId: event.params.orderId,
   };
 
   context.Trading_TradeClosed.set(entity);
-});
+}
+);
 
-Trading.UpdateMargin.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "UpdateMargin" },
+  async ({ event, context }) => {
   const entity: Trading_UpdateMargin = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     orderId: event.params.orderId,
@@ -359,9 +385,12 @@ Trading.UpdateMargin.handler(async ({ event, context }) => {
   };
 
   context.Trading_UpdateMargin.set(entity);
-});
+}
+);
 
-Trading.UpdateOpenRequest.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "UpdateOpenRequest" },
+  async ({ event, context }) => {
   const entity: Trading_UpdateOpenRequest = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     orderId: event.params.orderId,
@@ -371,9 +400,12 @@ Trading.UpdateOpenRequest.handler(async ({ event, context }) => {
   };
 
   context.Trading_UpdateOpenRequest.set(entity);
-});
+}
+);
 
-Trading.UpdateTPAndSL.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "Trading", event: "UpdateTPAndSL" },
+  async ({ event, context }) => {
   const entity: Trading_UpdateTPAndSL = {
     id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
     orderId: event.params.orderId,
@@ -382,4 +414,5 @@ Trading.UpdateTPAndSL.handler(async ({ event, context }) => {
   };
 
   context.Trading_UpdateTPAndSL.set(entity);
-});
+}
+);

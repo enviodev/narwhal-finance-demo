@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./node_modules/envio/evm.schema.json
 name: envio-indexer
-networks:
+chains:
 - id: 10143
   start_block: 0
   contracts:
@@ -28,5 +28,3 @@ networks:
     - event: UpdateMargin(uint256 orderId, uint256 amount, bool isAdd, uint256 margin, uint256 leverage)
     - event: UpdateOpenRequest(uint256 orderId, uint256 limitPrice, uint256 tp, uint256 sl)
     - event: UpdateTPAndSL(uint256 orderId, uint256 tp, uint256 sl)
-unordered_multichain_mode: true
-preload_handlers: true
